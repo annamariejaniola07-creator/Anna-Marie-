@@ -1,0 +1,45 @@
+.orderhistory-page {
+  padding: 20px;
+
+  h2 {
+    margin-bottom: 20px;
+    color: #6f4e37;
+  }
+
+  .order-card {
+    background: #fff;
+    border: 2px solid #6f4e37;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+
+    .order-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+
+      .item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        padding: 5px 10px;
+        background: #f9f9f9;
+
+        img {
+          width: 50px;
+          height: 50px;
+          object-fit: cover;
+          border-radius: 5px;
+        }
+
+        p {
+          margin: 0;
+          font-size: 0.9rem;
+        }
+      }
+    }
+  }
+}

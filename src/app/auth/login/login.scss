@@ -1,0 +1,87 @@
+@use "sass:color";
+
+$primary-color: #6f4e37; // coffee brown
+$secondary-color: #f3e6d3; // cream
+$accent-color: #d9b382; // caramel
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Arial', sans-serif;
+}
+
+html, body {
+  height: 100%; // full viewport
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, $secondary-color, $accent-color);
+}
+
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh; // full viewport height to center vertically
+  width: 100%;
+
+  .login-box {
+    background-color: $primary-color;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    color: white;
+    width: 350px;
+    max-width: 90%; // responsive
+    text-align: center;
+
+    h2 {
+      margin-bottom: 25px;
+      font-family: 'Georgia', serif;
+      font-size: 28px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 20px;
+
+      label {
+        margin-bottom: 5px;
+        font-weight: bold;
+      }
+
+      input {
+        padding: 10px;
+        border-radius: 8px;
+        border: none;
+        font-size: 16px;
+      }
+    }
+
+    button {
+      background-color: $accent-color;
+      border: none;
+      padding: 12px;
+      width: 100%;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background-color: color.adjust($accent-color, $lightness: 10%);
+      }
+    }
+
+    .error-msg {
+      margin-top: 10px;
+      color: #ff6961;
+      font-weight: bold;
+    }
+  }
+}

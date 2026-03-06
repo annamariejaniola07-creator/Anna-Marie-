@@ -1,0 +1,45 @@
+.topbar {
+  height: 60px;
+  width: calc(100% - 220px);
+  background-color: #6f4e37;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+
+  position: fixed;
+  top: 0;
+  left: 220px;
+
+  .logo h1 {
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+  }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    .user-name {
+      font-size: 1rem;
+    }
+
+    .logout-btn {
+      padding: 5px 10px;
+      background-color: #c49b7d;
+      border: none;
+      border-radius: 5px;
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.3s;
+
+      &:hover {
+        background-color: #b38765;
+      }
+    }
+  }
+}
