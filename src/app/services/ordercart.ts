@@ -1,7 +1,9 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
 
 export interface CartItem {
+  id?: number;
   name: string;
   price: number;
   image: string;
@@ -9,6 +11,7 @@ export interface CartItem {
 }
 
 export interface OrderHistoryItem {
+  id?: number;
   items: CartItem[];
   total: number;
   date: Date;
@@ -19,71 +22,48 @@ export interface OrderHistoryItem {
 })
 export class OrderCart {
 
-  // Cart items
-  private cartItems: CartItem[] = [];
-  private cartSubject = new BehaviorSubject<CartItem[]>([]);
-  cart$ = this.cartSubject.asObservable();
+  ordersApi = "http://localhost:3000/orders";
+  historyApi = "http://localhost:3000/history";
 
-  // Order history
-  private orderHistory: OrderHistoryItem[] = [];
-  private historySubject = new BehaviorSubject<OrderHistoryItem[]>([]);
-  history$ = this.historySubject.asObservable();
+  constructor(private http: HttpClient) {}
 
-  constructor() { }
-
-  // Add product to cart
-  addToCart(product: {name:string, price:number, image:string}) {
-    const item = this.cartItems.find(i => i.name === product.name);
-    if (item) item.quantity += 1;
-    else this.cartItems.push({...product, quantity: 1});
-    this.cartSubject.next(this.cartItems);
+  // ADD ITEM TO CART
+  addToCart(item: CartItem) {
+    return this.http.post<CartItem>(this.ordersApi, item);
   }
 
-  // Increase quantity
-  increase(item: CartItem) {
-    item.quantity += 1;
-    this.cartSubject.next(this.cartItems);
+  // GET CART ITEMS
+  getCart(): Observable<CartItem[]> {
+    return this.http.get<CartItem[]>(this.ordersApi);
   }
 
-  // Decrease quantity
-  decrease(item: CartItem) {
-    if (item.quantity > 1) item.quantity -= 1;
-    else this.remove(item);
-    this.cartSubject.next(this.cartItems);
+  // DELETE ITEM FROM CART
+  remove(id:number) {
+    return this.http.delete(`${this.ordersApi}/${id}`);
   }
 
-  // Remove item from cart
-  remove(item: CartItem) {
-    this.cartItems = this.cartItems.filter(i => i.name !== item.name);
-    this.cartSubject.next(this.cartItems);
+  // CLEAR CART (delete all items)
+  clearCart(items: CartItem[]) {
+    items.forEach(item => {
+      this.http.delete(`${this.ordersApi}/${item.id}`).subscribe();
+    });
   }
 
-  // Clear all cart items
-  clearCart() {
-    this.cartItems = [];
-    this.cartSubject.next(this.cartItems);
-  }
+  // COMPLETE ORDER
+  completeOrder(items:CartItem[], total:number){
 
-  // Get total price of cart
-  getTotal(): number {
-    return this.cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
-  }
-
-  // ✅ Complete order: move cart to history and clear cart
-  completeOrder() {
-    if (this.cartItems.length === 0) return;
     const order: OrderHistoryItem = {
-      items: [...this.cartItems],
-      total: this.getTotal(),
+      items: items,
+      total: total,
       date: new Date()
     };
-    this.orderHistory.push(order);
-    this.historySubject.next(this.orderHistory); // update subscribers
-    this.clearCart(); // clear cart after saving
+
+    return this.http.post(this.historyApi, order);
   }
 
-  // Optional: get order history directly
-  getOrderHistory(): OrderHistoryItem[] {
-    return this.orderHistory;
+  // GET ORDER HISTORY
+  getOrderHistory(): Observable<OrderHistoryItem[]> {
+    return this.http.get<OrderHistoryItem[]>(this.historyApi);
   }
+
 }

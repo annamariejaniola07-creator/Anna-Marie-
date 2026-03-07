@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OrderHistory, OrderHistoryItem } from '../../services/orderhistory';
+import { Orderhistory as OrderHistoryService } from '../../services/orderhistory';
 
 @Component({
   selector: 'app-orderhistory',
@@ -11,14 +11,14 @@ import { OrderHistory, OrderHistoryItem } from '../../services/orderhistory';
 })
 export class Orderhistory implements OnInit {
 
-  history: OrderHistoryItem[] = [];
+  history: any[] = [];
 
-  constructor(private orderHistoryService: OrderHistory) {}
+  constructor(private orderHistoryService: OrderHistoryService) {}
 
   ngOnInit() {
-    // Subscribe to history updates
-    this.orderHistoryService.history$.subscribe((h: OrderHistoryItem[]) => {
+    this.orderHistoryService.getOrderHistory().subscribe((h: any[]) => {
       this.history = h;
     });
   }
+
 }

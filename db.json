@@ -1,0 +1,106 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "email": "ann",
+      "password": "123",
+      "role": "admin"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "name": "Espresso",
+      "price": 80,
+      "image": "https://blogstudio.s3.theshoppad.net/coffeeheroau/ec178d83e5f597b162cda1e60cb64194.jpg"
+    },
+    {
+      "id": 2,
+      "name": "Cappuccino",
+      "price": 120,
+      "image": "https://www.foodandwine.com/thmb/0cJWTx1_qsIJJE74hWLZ5rHWvsE=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/Partners-Cappuccino-FT-BLOG0523-d2eed8fcd48d464282176339908662f7.jpg"
+    },
+    {
+      "id": 3,
+      "name": "Latte",
+      "price": 110,
+      "image": "https://coffeebros.com/cdn/shop/articles/latte-vs-flat-white-all-differences-explained.jpg?v=1676581028"
+    },
+    {
+      "name": "Shat",
+      "price": 60,
+      "image": "dada",
+      "id": 4
+    },
+    {
+      "name": "dada",
+      "price": 121231,
+      "image": "asdads",
+      "id": 5
+    },
+    {
+      "name": "ggg",
+      "price": 111,
+      "image": "asdasd",
+      "id": 6
+    },
+    {
+      "name": "Dack Coffee",
+      "price": 1000,
+      "image": "ss",
+      "id": 7
+    }
+  ],
+  "orders": [],
+  "history": [
+    {
+      "items": [
+        {
+          "name": "Espresso",
+          "price": 80,
+          "image": "https://blogstudio.s3.theshoppad.net/coffeeheroau/ec178d83e5f597b162cda1e60cb64194.jpg",
+          "quantity": 1,
+          "id": 1
+        },
+        {
+          "name": "Espresso",
+          "price": 80,
+          "image": "https://blogstudio.s3.theshoppad.net/coffeeheroau/ec178d83e5f597b162cda1e60cb64194.jpg",
+          "quantity": 1,
+          "id": 2
+        },
+        {
+          "name": "Espresso",
+          "price": 80,
+          "image": "https://blogstudio.s3.theshoppad.net/coffeeheroau/ec178d83e5f597b162cda1e60cb64194.jpg",
+          "quantity": 1,
+          "id": 3
+        },
+        {
+          "name": "Espresso",
+          "price": 80,
+          "image": "https://blogstudio.s3.theshoppad.net/coffeeheroau/ec178d83e5f597b162cda1e60cb64194.jpg",
+          "quantity": 1,
+          "id": 4
+        }
+      ],
+      "total": 320,
+      "date": "2026-03-07T13:59:23.283Z",
+      "id": 1
+    },
+    {
+      "items": [
+        {
+          "name": "Espresso",
+          "price": 80,
+          "image": "https://blogstudio.s3.theshoppad.net/coffeeheroau/ec178d83e5f597b162cda1e60cb64194.jpg",
+          "quantity": 1,
+          "id": 1
+        }
+      ],
+      "total": 80,
+      "date": "2026-03-07T14:08:20.963Z",
+      "id": 2
+    }
+  ]
+}

@@ -1,36 +1,18 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
-import { CartItem } from './ordercart';
-
-export interface OrderHistoryItem {
-  items: CartItem[];
-  total: number;
-  date: Date;
-}
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
-export class OrderHistory {
+export class Orderhistory {
 
-  private orderHistory: OrderHistoryItem[] = [];
-  private historySubject = new BehaviorSubject<OrderHistoryItem[]>([]);
-  history$ = this.historySubject.asObservable();
+  api = "http://localhost:3000/history";
 
-  constructor() {}
+  constructor(private http: HttpClient) {}
 
-  // Add a completed order to history
-  addOrder(items: CartItem[], total: number) {
-    const order: OrderHistoryItem = {
-      items: [...items],
-      total,
-      date: new Date()
-    };
-    this.orderHistory.push(order);
-    this.historySubject.next(this.orderHistory);
+  getOrderHistory(): Observable<any[]> {
+    return this.http.get<any[]>(this.api);
   }
 
-  getHistory(): OrderHistoryItem[] {
-    return this.orderHistory;
-  }
 }

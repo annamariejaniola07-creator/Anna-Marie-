@@ -1,60 +1,106 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
+import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { OrderCart } from '../../services/ordercart';
 
 @Component({
   selector: 'app-productlist',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, HttpClientModule],
   templateUrl: './productlist.html',
   styleUrls: ['./productlist.scss']
 })
-export class Productlist {
+export class Productlist implements OnInit {
 
-  productName = '';
-  productPrice = 0;
-  productImage = '';
+  api = "http://localhost:3000/products";
 
-  products: any[] = [
-    { name: 'Espresso', price: 80, image: 'https://blogstudio.s3.theshoppad.net/coffeeheroau/ec178d83e5f597b162cda1e60cb64194.jpg' },
-    { name: 'Cappuccino', price: 120, image: 'https://www.foodandwine.com/thmb/0cJWTx1_qsIJJE74hWLZ5rHWvsE=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/Partners-Cappuccino-FT-BLOG0523-d2eed8fcd48d464282176339908662f7.jpg' },
-    { name: 'Latte', price: 110, image: 'https://coffeebros.com/cdn/shop/articles/latte-vs-flat-white-all-differences-explained.jpg?v=1676581028' }
-  ];
+  products: any[] = [];
+
+  productName: string = '';
+  productPrice: number = 0;
+  productImage: string = '';
 
   showModal = false;
   selectedProduct: any = null;
 
-  constructor(private cartService: OrderCart, private router: Router) {}
+  constructor(
+    private http: HttpClient,
+    private cartService: OrderCart,
+    private router: Router
+  ) {}
 
-  addProduct() {
-    if (this.productName && this.productPrice && this.productImage) {
-      this.products.push({
-        name: this.productName,
-        price: this.productPrice,
-        image: this.productImage
-      });
-      this.productName = '';
-      this.productPrice = 0;
-      this.productImage = '';
-    }
+  ngOnInit(): void {
+    this.loadProducts();
   }
 
-  confirmAdd(product: any) {
+  // GET PRODUCTS FROM JSON SERVER
+  loadProducts(): void {
+    this.http.get<any[]>(this.api).subscribe({
+      next: (data) => {
+        this.products = data;
+      },
+      error: (error) => {
+        console.error("Error loading products:", error);
+      }
+    });
+  }
+
+  // ADD PRODUCT
+  addProduct() {
+
+  if (
+    this.productName.trim() === '' ||
+    this.productImage.trim() === '' ||
+    this.productPrice <= 0
+  ) {
+    alert("Please fill all fields.");
+    return;
+  }
+
+  const newProduct = {
+    name: this.productName,
+    price: this.productPrice,
+    image: this.productImage
+  };
+
+  this.http.post(this.api, newProduct).subscribe(() => {
+
+    this.loadProducts();
+
+    this.productName = '';
+    this.productPrice = 0;
+    this.productImage = '';
+  });
+}
+
+  confirmAdd(product: any): void {
     this.selectedProduct = product;
     this.showModal = true;
   }
 
-  continueAdd() {
-    if (this.selectedProduct) {
-      this.cartService.addToCart(this.selectedProduct);
-    }
-    this.closeModal();
-    this.router.navigate(['/myorder']); // Navigate to My Order page
+  continueAdd(): void {
+
+  if (this.selectedProduct) {
+
+    const item = {
+      name: this.selectedProduct.name,
+      price: this.selectedProduct.price,
+      image: this.selectedProduct.image,
+      quantity: 1
+    };
+
+    this.cartService.addToCart(item).subscribe(() => {
+      this.router.navigate(['/layout/myorder']);
+    });
+
   }
 
-  closeModal() {
+  this.closeModal();
+}
+
+  closeModal(): void {
     this.selectedProduct = null;
     this.showModal = false;
   }
